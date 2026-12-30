@@ -44,3 +44,30 @@ npm run dev
 cd backend
 ./.venv/bin/python -m unittest discover -s tests -v
 ```
+
+## Deploy Free (Hugging Face Spaces 16 GB RAM + Vercel)
+
+Hugging Face Spaces gives **2 vCPU + 16 GB RAM free** — ideal for ONNX `BAAI/bge-small-en-v1.5` + `FAISS` without memory limits.
+
+### 1. Deploy Backend on Hugging Face Spaces
+1. Create a new **Docker** Space on [huggingface.co/new-space](https://huggingface.co/new-space) (e.g. `citerag-api`, Visibility: **Public**, SDK: **Docker**, Hardware: **CPU basic · Free 16 GB**).
+2. Clone the Space repo locally and copy CiteRAG's backend files:
+   ```bash
+   git clone https://huggingface.co/spaces/ProCodeRed/citerag-api /tmp/hf-citerag
+   cp -r backend/app backend/requirements.txt /tmp/hf-citerag/
+   cp backend/Dockerfile.hf /tmp/hf-citerag/Dockerfile
+   cp backend/HF_SPACE_README.md /tmp/hf-citerag/README.md
+   cd /tmp/hf-citerag && git add . && git commit -m "Deploy CiteRAG API" && git push
+   ```
+3. In **Space → Settings → Variables and secrets**, set:
+   - `SECRET_KEY` *(random secret string)*
+   - `CORS_ORIGINS` = `https://<your-vercel-domain>.vercel.app` *(update after step 2)*
+   - `GEMINI_API_KEY` *(optional — uses extractive synthesis when unset)*
+   - `DATABASE_URL` *(optional — free [Neon](https://neon.tech) Postgres URL for persistent data)*
+4. Your API URL will be: `https://procodered-citerag-api.hf.space` (verify `/api/health`).
+
+### 2. Deploy Frontend on Vercel
+1. Go to [vercel.com/new](https://vercel.com/new) → import **`ProCodeRed/citerag`**.
+2. Set **Root Directory** to **`frontend`**.
+3. Add env var: `NEXT_PUBLIC_API_URL` = `https://procodered-citerag-api.hf.space` *(no trailing `/`)* and click **Deploy**.
+4. Paste your live Vercel URL into the Space's **`CORS_ORIGINS`** secret so CORS allows requests.
