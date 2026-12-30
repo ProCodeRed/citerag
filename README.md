@@ -7,6 +7,8 @@
 
 A core AI/ML portfolio project implementing a **production-style Hybrid Retrieval-Augmented Generation (RAG) engine** with **exact page citations**, **score decomposition**, and a **4-mode retrieval evaluation harness** — running locally on CPU with quantized ONNX embeddings (~67 MB `BAAI/bge-small-en-v1.5`, zero PyTorch/GPU required!).
 
+> **Full Guide:** Read [GUIDE.md](GUIDE.md) for a deep dive into **how it works** (architecture diagram + math), **how to use every page**, **key benefits**, **real-world use cases**, and **interview talking points**.
+
 ## Architecture & ML Highlights
 
 - **Document Parsing & Tunable Chunking** — Ingests **PDF** (exact page numbers via `pypdf`), **Markdown**, **TXT**, and **source code** (`.py`, `.ts`, `.tsx`, `.js`) using **Recursive** or **Sentence-boundary** chunking with configurable `chunk_size` and `chunk_overlap`.
